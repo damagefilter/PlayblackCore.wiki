@@ -10,3 +10,6 @@ Or you can create complex (or simple) AI behaviour to make your NPCs come to lif
 Or you can make things happen in combination with the CSP system which is a super powerful combination for scripted sequences and all kinds of things.
 
 First thing we do is to get technical. So if you're the designer type and you have a programmer (army) working for you, you can skip to the usage section as your programmer (army) will take care of creating the single pieces of logic you will string together.
+
+TODO:
+Add relevant links to wiki pages
