@@ -15,6 +15,7 @@ and for brevity will exemplify creating a new Operator on the simplest of things
 This is a leaf task so it doesn't take any children and therefore has no child structure.
 How to describe this is up for another page of documentation.
 
+### The Model
 So let's get our hands dirty by creating a ModelTask implementation. Lets call it MessageModel and it can be anywhere in your project. Doesn't matter:
 
     public class MessageModel : ModelAction {
@@ -35,11 +36,9 @@ Next thing we need to do is to describe our new Operator to the Sequencer system
 We do that by decorating it with an attribute that can be found in the namespace ```Playblack.BehaviourTree```
 
     [ModelDataDescriptor("Display Message", DescriptorType.GAMEPLAY, 0, typeof(MessageExecutor))]
-        public class MessageModel : ModelAction {
-
-            public override ExecutionTask CreateExecutor(IBTExecutor btExecutor, ExecutionTask parent) {
-                return new MessageExecutor(this, btExecutor, parent);
-            }
+    public class MessageModel : ModelAction {
+        public override ExecutionTask CreateExecutor(IBTExecutor btExecutor, ExecutionTask parent) {
+            return new MessageExecutor(this, btExecutor, parent);
         }
     }
 Amazing!
@@ -49,5 +48,7 @@ So what are all the parameters in this thing?
 * 2 is the Category to put it in. There are 3 categories AI (for AI Operators), LOGIC (Inverters, Sequences, Conditions etc) and GAMEPLAY (In-Game triggers, messages, weather changes, stuff like that)
 * Number of children to accept. -1 means an infinite number anything else limits it
 * 4 is the Executor this model produces. It's used to find the fields which can be populated via the editor. You'll see what I mean shortly!
+
+### The Execution
 
 TBC
