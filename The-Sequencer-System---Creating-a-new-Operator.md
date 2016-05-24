@@ -50,5 +50,61 @@ So what are all the parameters in this thing?
 * 4 is the Executor this model produces. It's used to find the fields which can be populated via the editor. You'll see what I mean shortly!
 
 ### The Execution
+Lets have a look at a simple Execution action that implements "Display a message behaviour".
 
-TBC
+    public class ChatMessageExecutor : ExecutionAction {
+        // FieldDefinition decorated fields are populated by Spawn() method automatically, before InternalSpawn is called
+        [FieldDefinition("Message to display", Playblack.BehaviourTree.ValueType.TEXT)]
+        private string displayMessage;
+
+
+        public ChatMessageExecutor(ModelTask modelTask, IBTExecutor executor, ExecutionTask parent) : base(modelTask, executor, parent) {
+        }
+		
+        protected override void RestoreState(DataContext context) {
+            // chat message context data doesn't change, nothing to do
+            // But usually this can be used to restore a previously saved state
+            // when, for instance, this is a part of an AI sequence
+            // You can use this , for instance, to store aggression levels accross
+            // Behaviour changes.
+        }
+
+        protected override DataContext StoreState() {
+            // Store a DataContext object for later re-use,
+            // when this executor is entered again.
+            // Called when this executors Tick() returns anything else than RUNNING
+            return null;
+        }
+
+        protected override void InternalSpawn() {
+            // Here you can get the actor object for the executed behaviour tree.
+            // In our case however, we don't need any of this.
+            // We shall cover this in-depth in another article.
+        }
+
+        protected override void InternalTerminate() {
+            // Logic to execute when this executor is explicitly terminated
+        }
+
+        protected override TaskStatus InternalTick() {
+            new MessageEvent(this.displayMessage).Call();
+            return TaskStatus.SUCCESS;
+        }
+    }
+
+So what do we have here?
+
+This is a simple behaviour doing really nothing but firing a MessageEvent (via the Event API provided in this package) which will, in this example, notify a UI somewhere to display the passed on displayMessage string.
+I kept the DataContext handling methods unimplemented for brevity. We will cover these later.
+
+The important bits are the InternalTick() method and the field displayMessage. First, lets have a look at displayMessage. It is decorated with a FieldDefinition attribute. Remember in MessageModel where you passed a typeof MessageExecution to the ModelDataDescriptor attribute?
+
+That's why you do it. The ModelDataDescriptor will read FieldDefinition attributes from the MessageExecution. It does that to properly configure the local data context and also so it knows how and what to display when
+editing the data of the model (in this case editing the displayMessage contents).
+
+FieldDefinition takes up to 3 parameters.
+* 1. The name to display when editing this field
+* 2. The value type of this field (string, int, float or bool). Note: You can put in STRING or TEXT. They only differ in the way their editing field is rendered. TEXT shows a larger input field where String shows inly a one-line input.
+* 3. Optional default value to set (as string representation)
+
+And that already concludes how to create a new Operator. That's really it.
