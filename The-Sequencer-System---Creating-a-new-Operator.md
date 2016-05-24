@@ -108,3 +108,7 @@ FieldDefinition takes up to 3 parameters.
 * 3. Optional default value to set (as string representation)
 
 And that already concludes how to create a new Operator. That's really it.
+
+I would like to add that all this meta data lookup and attribute reading only happens in edit-time.
+At run-time there is nothing like that going on and therefore these attributes present no additional overhead
+on anything.
