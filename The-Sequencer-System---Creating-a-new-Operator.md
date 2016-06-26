@@ -107,8 +107,14 @@ FieldDefinition takes up to 3 parameters.
 * 2. The value type of this field (string, int, float or bool). Note: You can put in STRING or TEXT. They only differ in the way their editing field is rendered. TEXT shows a larger input field where String shows inly a one-line input.
 * 3. Optional default value to set (as string representation)
 
-And that already concludes how to create a new Operator. That's really it.
+The InternalTick method returns a task status. With this you control the flow of the underlying behaviour tree.
+There are three relevant states to return.
+* RUNNING - Keeps the execution alive to the next tick
+* SUCCESS - ends the execution of the task and signifies that it ended with success
+* FAILURE - ends the execution of the task and signifies that it ended with failure
 
-I would like to add that all this meta data lookup and attribute reading only happens in edit-time.
-At run-time there is nothing like that going on and therefore these attributes present no additional overhead
-on anything.
+As a note:
+The execututed behaviour tree in the sequencer is, in fact, a hidden sequence model which executes everything within it
+until the last task ended or a failure is received.
+
+And that already concludes how to create a new Operator. That's really it.
