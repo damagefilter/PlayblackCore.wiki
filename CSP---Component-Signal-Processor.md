@@ -14,3 +14,9 @@ This is a very simple example. On the field you can hook up very complex and adv
 In the example above, the "ActivateTrap" can be written to invoke signals such as "OnActivateTrap". This could then be used to hook up events for what happens when this trap activates.
 
 "Wiring" are shown via red lines in the editor window.
+
+On a gameobject you can have any number of CSP-enabled MonoBehaviours.
+When selecting this gameobject as a target, you'll have the option to choose which script you want,
+then a list with existing actions is loaded.
+
+More details on how to use this can be found here (TODO add link to usage page ...)
