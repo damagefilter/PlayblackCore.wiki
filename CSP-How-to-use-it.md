@@ -6,12 +6,12 @@ As mentioned earlier, this whole system is sitting on a GameObject level. That m
 This `SignalProcessor` does all the plumbing and signal routing behind the scenes. It's the thing that actually does something of your Outputs and invokes (in a very speedy fashion) your configured inputs.
 Each CSP GameObject needs to have exactly one of them. It's also the thing that provides the IO Editor.
 
-Lets have an example. I made a `FuncTeleport` which does teleportation of the GameObject that goes into its trigger volume to a specified target position. Also it inherits from a `FuncTrigger` because it should happen when things enter the trigger volume and I already had a very sophisticated trigger CSP.
+Lets have an example. I made a `TriggerTeleport` which does teleportation of the GameObject that goes into its trigger volume to a specified target position. Also it inherits from a `FuncTrigger` because it should happen when things enter the trigger volume and I already had a very sophisticated trigger CSP.
 Here's its inspector:
 
 ![](http://i.imgur.com/kJmmt1Q.png)
 
-You see, it has all the things required. A trigger volume (`BoxCollider2D`), the `FuncTeleport` and a `SignalProcessor`.
+You see, it has all the things required. A trigger volume (`BoxCollider2D`), the `TriggerTeleport` and a `SignalProcessor`.
 When clicking on the "Open Outputs" button the window appears in which we can edit and rig up outputs for this GameObject.
 As I have mentioned earlier, this is a Teleport that inherits from a Trigger CSP. Thus we have Outputs for the whole inheritance at our disposal. Looks like this:
 
