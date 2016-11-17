@@ -1,5 +1,3 @@
-... and what it actually does.
-
 So, by now we've seen what CSP can do and how we implement MonoBehaviours that can utilise it.
 However there's still the question of how do we actually rig that all up in-editor?
 
