@@ -8,7 +8,7 @@ But if you didn't account for the idea of save-games you might have some refacto
 Because not everything that can be saved by Unity can be saved by us, the users. It's weird and the guys and gals at Unity are aware of that weirdness. But apparently there's nothing to be done about it without major breakage of backwards compatibility.
 There's also one idea some people might have that goes like this:
 
-I'll take this MonoBehaviour and put it through some kind of serializer and have it all saved magically.
+I'll take this GameObject and put it through some kind of serializer and have it all saved magically.
 Forget that. That's not going to work, no matter how you look at it. You can't serialize anything Unity like that yourself.
 That means you can't even reliably save your own MonoBehaviour instances.
 
