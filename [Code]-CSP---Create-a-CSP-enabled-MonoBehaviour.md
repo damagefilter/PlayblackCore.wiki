@@ -1,4 +1,4 @@
-This is a very easy task to do and can be introduced to any existing behaviours of yours.
+This is a very easy task to do and can be introduced to any existing behaviours of yours without much efford.
 
 It works by decorating your class with a bunch of attributes. But have no fear. During your games run-time the required data was already parsed from the attributes and no further attributes need to be read, making sure the CSP is sufficiently fast for small and large scale setups as well.
 
