@@ -37,4 +37,13 @@ The line in the editor can now be read like this:
 And what this all does:
 It teleports the player to a target location and makes Jimmeh say his text in the message box.
 
+#### Side Note:
+You might be wondering why you need to address GameObject with names instead of putting in references to scene objects.
+This is due to multiple factors.
+One being that GameObject references are not saveable in a "Save game" sense. Unity can serialize them but we can't.
+
+Additionally it's because you can address multiple GameObjects with the same name.
+For instance if you had multiple GameObjects all starting with the word "Jimmeh" and you types only "Jimmeh" as target,
+it will target ALL GameObjects that match the name.
+
 And that already concludes the CSP usage.
