@@ -7,6 +7,7 @@
 ### About the SGS (SaveGameSystem)
 
 * [Introduction](SGS-Savegames---a-technical-overview)
+* [Prepare your MonoBehaviours for Saving](SGS-Preparing-your-MonoBehaviours-to-be-saved)
 
 ### About the Sequencer
 
