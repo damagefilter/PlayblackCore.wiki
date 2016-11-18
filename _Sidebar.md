@@ -1,12 +1,12 @@
 ### About the CSP
 
-* [Technical Overview](CSP---Component-Signal-Processor)
+* [Introduction](CSP---Component-Signal-Processor)
 * [Creating a CSP MonoBehaviour](%5BCode%5D-CSP---Create-a-CSP-enabled-MonoBehaviour)
 * [How to use this all](CSP-How-to-use-it)
 
 ### About the SGS (SaveGameSystem)
 
-* [Introduction](SGS-Savegames---a-technical-overview)
+* [Technical Overview](SGS-Savegames---a-technical-overview)
 * [Prepare your MonoBehaviours for Saving](SGS-Preparing-your-MonoBehaviours-to-be-saved)
 
 ### About the Sequencer
