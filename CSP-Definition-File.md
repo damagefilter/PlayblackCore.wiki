@@ -2,6 +2,8 @@ Creating CSP objects can be cumbersome. Which is why there is an option that all
 to quickly create new GameObjects with everything attached to them that you need for working a CSP.
 Entries will appear in the context menu of the hierarchy panel and the GameObject top-menu under a new point "CSP".
 
+![](http://i.imgur.com/3Dc3cE8.png)
+
 ### The FGD File
 FGD - you might know that file extension from source engine. This here is really nothing like it. It is named that way because the CSP is heavily based on what Hammer and the Source Engine does with the I/O system.
 
