@@ -1,19 +1,12 @@
 ### To clarify a few things
-And now to the question of all questions.
-How many witches do I have to burn to make my game saveable?
 
-Truth is: None.
-
-But if you didn't account for the idea of save-games you might have some refactoring ahead of you.
+If you didn't account for the idea of save-games you might have refactoring ahead of you.
 Because not everything that can be saved by Unity can be saved by us, the users. It's weird and the guys and gals at Unity are aware of that weirdness. But apparently there's nothing to be done about it without major breakage of backwards compatibility.
-There's also one idea some people might have that goes like this:
+There are also some ideas floating around this topic. Here's one:
 
-I'll take this GameObject and put it through some kind of serializer and have it all saved magically.
-Forget that. That's not going to work, no matter how you look at it. You can't serialize anything Unity like that yourself.
-That means you can't even reliably save your own MonoBehaviour instances.
-
-However, that doesn't mean you can't save the contained data. And that is the very idea the whole SGS is based on.
-Save the contained data and some rudimentary information about the original structure. Just enough data to re-construct it when loading a save game.
+#### Serializing objects
+If you have hoped you can write whole objects or object trees to disk - I'm bringer of bad news.
+You can't. There is nothing stopping you from serializing your own custom objects but you can't save GameObjects and their components just like that. There is work involved to get this going. No matter how you look at it.
 
 ### Preparing your MBs
 Now that we have the above out of the way lets see what we need for the SGS to work. First we need to prepare the MonoBehaviours that we want to save somehow. We do that by marking them as "saveable" for the SGS and additionally specify fields that we want to store.
