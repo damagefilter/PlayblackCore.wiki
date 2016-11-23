@@ -1,4 +1,4 @@
-### About the CSP
+### About the CSP (Component Signal Processor)
 
 * [Introduction](CSP---Component-Signal-Processor)
 * [Creating a CSP MonoBehaviour](%5BCode%5D-CSP---Create-a-CSP-enabled-MonoBehaviour)
