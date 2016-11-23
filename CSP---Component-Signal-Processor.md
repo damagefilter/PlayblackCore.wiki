@@ -1,7 +1,7 @@
 ### What is CSP?
 
 It's a system that allows the programmer to define outputs and inputs for a MonoBehaviour class.
-These can be connected in-editor to create sequences of events.
+These can be connected by designers (or whoever) in-editor to create sequences of events.
 If you've worked with the IO system of the Source engine before - it's basically that.
 
 First and foremost, here's a definition of the basic terminology:
