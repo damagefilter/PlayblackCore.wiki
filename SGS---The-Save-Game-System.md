@@ -23,5 +23,11 @@ can be saved and re-created when the scene is loaded again.
 Conversely storing meta data, such as number of played levels, ranks, play time, current progression level etc
 is a easy thing to do and you needn't rely on PlayerPrefs.
 
+### What the SGS doesn't do
+It's not your data integrity watchdog. It's a framework on which you build your own save game mechanism.
+You must make sure yourself that in every saveable component, after loading a saved game everything is okay.
+That includes hooking up data, checking references, getting dependencies into your component at the right time and so forth.
+No save-game solution can do this for you, neither can SGS. Keep that in mind and think about this from the beginning
+and you'll have solid save-games in no time.
 
 I hope that will answer the most immediate questions.
