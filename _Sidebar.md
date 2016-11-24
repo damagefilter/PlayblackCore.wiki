@@ -9,6 +9,7 @@
 * [Introduction / FAQ](SGS---The-Save-Game-System)
 * [Technical Overview](SGS-Savegames---a-technical-overview)
 * [Prepare your MonoBehaviours for Saving](SGS-Preparing-your-MonoBehaviours-to-be-saved)
+* [Prepare your GameObjects for Saving](SGS-Preparing-your-GameObjects-for-saving-and-loading)
 
 ### About the Sequencer
 
