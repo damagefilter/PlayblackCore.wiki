@@ -107,6 +107,36 @@ Instead of marking Inventory for saving you can use a Property that accesses, fo
     }
 
 There you go. This works!
+Now for another example. I think this is an important hint. Lets say we wish to store Position and Rotation of a GameObject. That's very very important information in all sorts of cases. But we can't put an `SaveableField` attribute
+to the position and rotation fields of `Transform`. So what do we do?
+
+    [SaveableComponent]
+    public class BaseSaveable : MonoBehaviour {
+        [SaveableField(SaveField.FIELD_QUATERNION)]
+        private Quaternion Rotation {
+            get {
+                return this.transform.rotation;
+            }
+            set {
+                this.transform.rotation = value;
+            }
+        }
+        
+        [SaveableField(SaveField.FIELD_VECTOR_3)]
+        private Vector3 Position {
+            get {
+                return this.transform.position
+            }
+            set {
+                this.transform.position = value;
+            }
+        }
+    }
+
+We do this. We wrap some Properties around these fields. If you don't want to expose them in code,
+make them private. Otherwise they might be handy to have anyway. If this is not how you like to do things, 
+there's also a post-load event which you can listen to and get the stored position data from somewhere else. 
+But I'll cover that later on.
 
 Now. About the Animator reference. We can't put that into a save file.
 But this reference is assigned from Unity and Unity seems to be perfectly capable of storing this.
